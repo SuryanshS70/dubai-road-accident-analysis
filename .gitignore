@@ -16,3 +16,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Small result tables from the analysis are kept (the data CSVs above stay out)
+!analysis/results/*.csv

@@ -1,0 +1,30 @@
+,importance
+hotspot_type_serious_rate,0.8224784183880771
+grid_serious_rate,0.038266336290561906
+dist_hotspot_km,0.026429170178341305
+type=Vehicle-vehicle collision,0.02516551542236365
+grid_density,0.01800813390930535
+hour_cos,0.012680024487408684
+hour_sin,0.011184111983658785
+hotspot_serious_rate,0.008783682116720221
+month_sin,0.006552850752627838
+dow,0.006536761761040501
+month_cos,0.005641702561808659
+hotspot_size,0.0042370875936631
+type=Collision with unknown party,0.002059415317311749
+covid_period,0.0017415373555555516
+type=Fixed-object collision,0.001736868566190743
+is_weekend,0.0014455605367461092
+is_summer,0.001077321263748062
+type=Vehicle fire,0.0010313563125678464
+type=Hit and run,0.001027756387197678
+is_rush_hour,0.0008273870958676273
+type=Rollover,0.0007774971691495851
+type=Falling object / load / occupant,0.0007438753331956082
+type=Pedestrian run-over,0.0007230602833747245
+type=Two-wheeler (motorcycle/bicycle),0.0003995833090471803
+in_hatta,0.0003613618056773687
+in_hotspot,6.671685558160324e-05
+type=Vehicle fall (pit/height/bridge),9.421543184480525e-06
+type=Animal collision,7.485420026795291e-06
+type=Special-vehicle collision,0.0

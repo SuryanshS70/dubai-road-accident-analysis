@@ -8,9 +8,9 @@ A data mining course project. It uses Dubai Police incident records to find wher
 
 Dubai Police publishes a log of every traffic incident it attends, with a timestamp, coordinates, an incident type and a severity level. This project cleans that log into a collisions-only dataset and then:
 
-- uses clustering (DBSCAN and HDBSCAN, with K-means as a baseline) to detect collision hotspots and rank them by severity;
-- uses classification (Decision Tree, Naive Bayes, Logistic Regression and Random Forest) to predict whether a collision is Minor or Serious from its time, type and location;
-- compares the high-risk hotspots with the locations of hospitals and ambulance stations, to suggest where and when first responders should be on standby.
+- uses DBSCAN to detect collision hotspots and rank them by severity;
+- compares five methods for predicting whether a reported collision is Minor or Serious: Decision Tree, K-Nearest Neighbours, Naive Bayes, SVM and the proposed **HASC** (Hotspot-Aware Severity Classifier: DBSCAN hotspot features + cost-sensitive bagged decision trees with a tuned threshold), on Accuracy, Precision, Recall, Specificity and F1;
+- uses K-means on serious collisions to suggest ambulance standby points.
 
 The full plan is in [methodology/methodology.md](methodology/methodology.md).
 
@@ -27,6 +27,12 @@ The full plan is in [methodology/methodology.md](methodology/methodology.md).
 │   ├── references_and_data_sources.md   Checked references for the studies, datasets and methods used
 │   ├── datasets.md             Survey of candidate datasets
 │   └── preprocessing_log.md    Row counts from the preprocessing run
+├── analysis/                   Submission 2: experiments and interactive demo dashboard
+│   ├── app.py                  Streamlit dashboard (python -m streamlit run app.py)
+│   ├── run_all.py              Runs every experiment and saves tables and figures to results/
+│   ├── Demo.ipynb              The same analysis as a notebook
+│   ├── src/                    Data, DBSCAN hotspots, models, metrics, plots
+│   └── results/                Saved result tables and figures
 ├── data/
 │   └── README.md               How to download the raw data and regenerate the clean file
 └── requirements.txt
@@ -63,3 +69,25 @@ The script removes duplicates, drops non-collision call-outs (breakdowns, parkin
 | Dropped unparseable or future timestamps | 33 | 442,690 |
 
 Full details are in [docs/preprocessing_log.md](docs/preprocessing_log.md).
+
+## Submission 2: models and demo dashboard
+
+After preprocessing, from the `analysis/` folder:
+
+```bash
+pip install -r requirements.txt
+python run_all.py                    # all experiments, about 2 minutes
+python -m streamlit run app.py       # interactive dashboard
+```
+
+Train on 2018–2024, test on 2025–2026 (94,280 collisions, Serious = positive class):
+
+| Method | Accuracy | Precision | Recall | Specificity | F1 |
+|---|---:|---:|---:|---:|---:|
+| Decision Tree | 0.733 | 0.398 | 0.912 | 0.693 | 0.554 |
+| K-NN | 0.732 | 0.397 | 0.917 | 0.691 | 0.554 |
+| Naive Bayes | 0.732 | 0.398 | 0.926 | 0.689 | 0.557 |
+| SVM | 0.729 | 0.396 | 0.932 | 0.684 | 0.556 |
+| **HASC (proposed)** | **0.778** | **0.440** | 0.815 | **0.770** | **0.572** |
+
+See [analysis/README.md](analysis/README.md) for the experiments and the dashboard.

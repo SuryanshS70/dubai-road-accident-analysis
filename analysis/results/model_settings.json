@@ -1,0 +1,35 @@
+{
+  "Decision Tree": {
+    "params": {
+      "max_depth": 14,
+      "min_samples_leaf": 100
+    },
+    "cv_f1": 0.4230526885053778
+  },
+  "K-NN": {
+    "params": {
+      "kneighborsclassifier__n_neighbors": 75
+    },
+    "cv_f1": 0.8119544117834743
+  },
+  "Naive Bayes": {
+    "params": {
+      "alpha": 1.0
+    },
+    "cv_f1": 0.4189368375339403
+  },
+  "SVM": {
+    "params": {
+      "linearsvc__C": 1.0
+    },
+    "cv_f1": 0.41429667112585966
+  },
+  "HASC (proposed)": {
+    "params": {
+      "n_estimators": 40,
+      "max_depth": 14,
+      "min_samples_leaf": 50
+    },
+    "threshold": 0.58
+  }
+}
